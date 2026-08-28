@@ -1,723 +1,370 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Keyra Mychell Luna Gomez</title>
+<meta charset="UTF-8">
+<title>CV - Keyra Mychell Luna Gomez</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
+    body {
+        margin: 0;
+        background: #eeeeee;
+        font-family: Arial, sans-serif;
+        color: #333;
+    }
+
+    .cv {
+        width: 800px;
+        margin: 30px auto;
+        background: white;
+        padding: 35px 45px;
+    }
+
+    /* ENCABEZADO */
+
+    .header {
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #4b9b70;
+        padding-bottom: 20px;
+    }
+
+    .foto {
+        width: 105px;
+        height: 105px;
+        border-radius: 50%;
+        background: #dceee4;
+        color: #4b9b70;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        font-weight: bold;
+        margin-right: 25px;
+    }
+
+    .nombre h1 {
+        margin: 0;
+        font-size: 27px;
+        font-weight: normal;
+        color: #333;
+    }
+
+    .nombre h2 {
+        margin: 8px 0 0;
+        font-size: 16px;
+        font-weight: normal;
+        color: #4b9b70;
+    }
+
+    /* CONTACTO */
+
+    .contacto {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .contacto span {
+        margin-right: 18px;
+    }
+
+    /* SECCIONES */
+
+    .seccion {
+        margin-top: 25px;
+    }
+
+    .titulo {
+        color: #4b9b70;
+        font-size: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        border-bottom: 1px solid #b9d8c5;
+        padding-bottom: 5px;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* EXPERIENCIA */
+
+    .item {
+        margin-bottom: 16px;
+    }
+
+    .item strong {
+        font-size: 14px;
+        color: #333;
+    }
+
+    .item small {
+        display: block;
+        color: #4b9b70;
+        margin: 4px 0;
+        font-size: 11px;
+    }
+
+    /* DOS COLUMNAS */
+
+    .columnas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    /* LISTAS */
+
+    ul {
+        margin: 5px 0 0 18px;
+        padding: 0;
+    }
+
+    li {
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    /* PIE */
+
+    .footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+        font-size: 10px;
+        color: #999;
+    }
+
+    /* IMPRESIÓN */
+
+    @media print {
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #e9e9e9;
-            color: #111;
+            background: white;
         }
 
         .cv {
-            width: 900px;
-            max-width: 95%;
-            margin: 30px auto;
-            background: white;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            margin: 0;
+            width: 100%;
         }
+    }
 
-        /* ================= HEADER ================= */
-
-        .header {
-            display: grid;
-            grid-template-columns: 1fr 180px 1fr;
-            align-items: center;
-            padding: 25px 35px;
-            border-bottom: 3px solid #ef4b43;
-        }
-
-        .name {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .name-box {
-            width: 38px;
-            height: 38px;
-            background: #34495e;
-        }
-
-        .name h1 {
-            font-size: 28px;
-            font-weight: 500;
-        }
-
-        .profile {
-            text-align: center;
-        }
-
-        .profile-photo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 4px solid #34495e;
-            background: #d9d9d9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: auto;
-            overflow: hidden;
-            font-size: 14px;
-            color: #555;
-        }
-
-        /*
-        Si tienes una foto, reemplaza el contenido de .profile-photo
-        por:
-
-        <img src="foto.jpg" alt="Foto de Keyra">
-
-        */
-
-        .contact {
-            text-align: right;
-            font-size: 12px;
-            line-height: 2;
-        }
-
-        .contact span {
-            color: #ef4b43;
-            margin-left: 5px;
-        }
-
-        .description {
-            font-size: 11px;
-            line-height: 1.4;
-            margin-top: 10px;
-            max-width: 260px;
-        }
-
-        /* ================= CONTENIDO ================= */
-
-        .content {
-            display: grid;
-            grid-template-columns: 55% 45%;
-        }
-
-        .left {
-            padding: 18px 35px 30px 35px;
-            border-right: 1px solid #ddd;
-        }
-
-        .right {
-            padding: 18px 35px 30px 30px;
-        }
-
-        h2 {
-            font-size: 18px;
-            margin-bottom: 18px;
-        }
-
-        h3 {
-            font-size: 14px;
-            margin-bottom: 2px;
-        }
-
-        .section {
-            margin-bottom: 25px;
-        }
-
-        /* ================= EXPERIENCIA ================= */
-
-        .experience {
-            position: relative;
-            padding-left: 15px;
-            margin-bottom: 22px;
-            border-left: 4px solid #ef4b43;
-        }
-
-        .experience::before {
-            content: "";
-            position: absolute;
-            left: -15px;
-            top: 0;
-            width: 10px;
-            height: 35px;
-            background: #ef4b43;
-        }
-
-        .date {
-            color: #ef4b43;
-            font-size: 9px;
-            margin-bottom: 3px;
-        }
-
-        .job {
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .company {
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
-
-        .details {
-            font-size: 10px;
-            line-height: 1.45;
-            color: #333;
-        }
-
-        .details strong {
-            color: #ef4b43;
-        }
-
-        /* ================= EDUCACIÓN ================= */
-
-        .education {
-            position: relative;
-            padding-left: 15px;
-            margin-bottom: 20px;
-            border-left: 4px solid #ef4b43;
-        }
-
-        .education::before {
-            content: "";
-            position: absolute;
-            left: -15px;
-            top: 0;
-            width: 10px;
-            height: 35px;
-            background: #ef4b43;
-        }
-
-        /* ================= HABILIDADES ================= */
-
-        .skill {
-            display: grid;
-            grid-template-columns: 125px 1fr;
-            align-items: center;
-            margin-bottom: 13px;
-            font-size: 10px;
-        }
-
-        .bar {
-            height: 11px;
-            background: #eee;
-            position: relative;
-        }
-
-        .bar-fill {
-            height: 100%;
-            background: #ef4b43;
-        }
-
-        /* ================= LOGROS ================= */
-
-        .achievement {
-            margin-bottom: 12px;
-            font-size: 10px;
-            line-height: 1.35;
-        }
-
-        .achievement strong {
-            font-size: 11px;
-        }
-
-        /* ================= IDIOMAS ================= */
-
-        .languages {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            font-size: 11px;
-            gap: 10px;
-        }
-
-        /* ================= INTERESES ================= */
-
-        .interests {
-            font-size: 10px;
-            line-height: 1.8;
-        }
-
-        .interests span {
-            color: #555;
-        }
-
-        /* ================= FOOTER ================= */
-
-        .footer {
-            text-align: right;
-            padding: 10px 35px;
-            font-size: 10px;
-            color: #555;
-            border-top: 1px solid #ddd;
-        }
-
-        /* ================= RESPONSIVE ================= */
-
-        @media (max-width: 700px) {
-
-            body {
-                background: white;
-            }
-
-            .cv {
-                width: 100%;
-                max-width: 100%;
-                margin: 0;
-                box-shadow: none;
-            }
-
-            .header {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 15px;
-            }
-
-            .name {
-                justify-content: center;
-            }
-
-            .description {
-                margin: auto;
-            }
-
-            .contact {
-                text-align: center;
-            }
-
-            .content {
-                grid-template-columns: 1fr;
-            }
-
-            .left {
-                border-right: none;
-                padding: 25px;
-            }
-
-            .right {
-                padding: 25px;
-            }
-        }
-    </style>
+</style>
 </head>
 
 <body>
 
 <div class="cv">
 
-    <!-- ================= HEADER ================= -->
+    <!-- ENCABEZADO -->
 
-    <header class="header">
+    <div class="header">
 
-        <div>
-            <div class="name">
-                <div class="name-box"></div>
-                <h1>Keyra Mychell<br>Luna Gomez</h1>
+        <div class="foto">
+            KL
+        </div>
+
+        <div class="nombre">
+
+            <h1>Keyra Mychell Luna Gomez</h1>
+
+            <h2>Estudiante de Ingeniería de Software</h2>
+
+            <div class="contacto">
+                <span>📞 2713695519</span>
+                <span>✉ gomezkeyramychell@gmail.com</span>
+                <span>📍 Orizaba, Veracruz</span>
             </div>
 
-            <p class="description">
-                Soy una estudiante de programación que busca
-                aprender y desarrollar cada vez más sus
-                conocimientos en el área de la programación
-                y el desarrollo de software.
+        </div>
+
+    </div>
+
+
+    <!-- PERFIL -->
+
+    <div class="seccion">
+
+        <div class="titulo">
+            Perfil
+        </div>
+
+        <p>
+            Soy estudiante de Ingeniería de Software con interés
+            en aprender y desarrollar nuevas habilidades en el área
+            de tecnología. Me gusta aprender cosas nuevas, trabajar
+            de manera responsable y entregar mis actividades en
+            tiempo y forma.
+        </p>
+
+    </div>
+
+
+    <!-- EXPERIENCIA -->
+
+    <div class="seccion">
+
+        <div class="titulo">
+            Experiencia
+        </div>
+
+        <div class="item">
+
+            <strong>Sin experiencia laboral formal</strong>
+
+            <small>Actualmente</small>
+
+            <p>
+                Mi experiencia se encuentra principalmente en
+                proyectos académicos relacionados con programación
+                y bases de datos.
             </p>
+
         </div>
 
-        <div class="profile">
-            <div class="profile-photo">
-                
-            </div>
+    </div>
+
+
+    <!-- PROYECTOS -->
+
+    <div class="seccion">
+
+        <div class="titulo">
+            Proyectos académicos
         </div>
 
-        <div class="contact">
-            <div>gomezkeyramychhelgmail.com <span>✉</span></div>
-            <div>2713695519 <span>☎</span></div>
-            <div>México <span>📍</span></div>
-            <div>key-lgmz <span>●</span></div>
+        <div class="item">
+
+            <strong>Base de datos</strong>
+
+            <p>
+                Creación y manejo de bases de datos como parte
+                de proyectos escolares.
+            </p>
+
         </div>
 
-    </header>
+        <div class="item">
+
+            <strong>Registro de medicamentos para personas mayores</strong>
+
+            <p>
+                Desarrollo de una base de datos para registrar
+                y organizar los medicamentos de personas mayores.
+            </p>
+
+        </div>
+
+    </div>
 
 
-    <!-- ================= CONTENIDO ================= -->
+    <!-- DOS COLUMNAS -->
 
-    <main class="content">
+    <div class="columnas">
 
-        <!-- ================= COLUMNA IZQUIERDA ================= -->
+        <!-- EDUCACIÓN -->
 
-        <section class="left">
+        <div class="seccion">
 
-            <!-- EXPERIENCIA -->
-
-            <div class="section">
-
-                <h2>Experiencia</h2>
-
-                <div class="experience">
-
-                    <div class="date">
-                        EXPERIENCIA ACADÉMICA
-                    </div>
-
-                    <div class="job">
-                        Desarrollo de páginas web
-                    </div>
-
-                    <div class="company">
-                        Proyectos académicos
-                    </div>
-
-                    <div class="details">
-
-                        <strong>Actividades</strong>
-
-                        <br>
-
-                        Desarrollo de páginas web como parte
-                        de proyectos de aprendizaje y práctica.
-
-                        <br>
-
-                        Aplicación de conocimientos básicos
-                        de programación y diseño web.
-
-                    </div>
-
-                </div>
-
-
-                <div class="experience">
-
-                    <div class="date">
-                        EXPERIENCIA ACADÉMICA
-                    </div>
-
-                    <div class="job">
-                        Desarrollo de bases de datos
-                    </div>
-
-                    <div class="company">
-                        Proyectos académicos
-                    </div>
-
-                    <div class="details">
-
-                        <strong>Actividades</strong>
-
-                        <br>
-
-                        Creación y manejo de bases de datos
-                        para proyectos escolares.
-
-                        <br>
-
-                        Práctica de conceptos relacionados
-                        con programación y almacenamiento
-                        de información.
-
-                    </div>
-
-                </div>
-
-
-                <div class="experience">
-
-                    <div class="date">
-                        ACTUALMENTE
-                    </div>
-
-                    <div class="job">
-                        Estudiante de Ingeniería de Software
-                    </div>
-
-                    <div class="company">
-                        Universidad
-                    </div>
-
-                    <div class="details">
-
-                        <strong>Objetivo</strong>
-
-                        <br>
-
-                        Continuar desarrollando mis conocimientos
-                        en programación, desarrollo de software,
-                        bases de datos y tecnologías web.
-
-                    </div>
-
-                </div>
-
+            <div class="titulo">
+                Educación
             </div>
 
+            <div class="item">
 
-            <!-- EDUCACIÓN -->
+                <strong>Ingeniería de Software</strong>
 
-            <div class="section">
+                <small>Actualmente cursando</small>
 
-                <h2>Educación</h2>
-
-                <div class="education">
-
-                    <div class="date">
-                        ACTUALMENTE
-                    </div>
-
-                    <h3>
-                        Ingeniería de Software
-                    </h3>
-
-                    <div class="company">
-                        Universidad
-                    </div>
-
-                    <div class="details">
-                        Actualmente cursando el primer semestre.
-                    </div>
-
-                </div>
-
-
-                <div class="education">
-
-                    <div class="date">
-                        BACHILLERATO
-                    </div>
-
-                    <h3>
-                        Bachillerato
-                    </h3>
-
-                    <div class="company">
-                        Formación en Programación
-                    </div>
-
-                    <div class="details">
-                        Formación académica con conocimientos
-                        relacionados con programación de computadoras.
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- CERTIFICADOS -->
-
-            <div class="section">
-
-                <h2>Certificaciones</h2>
-
-                <div class="education">
-
-                    <div class="date">
-                        CERTIFICADO
-                    </div>
-
-                    <h3>
-                        Certificado de Bachiller en Programación
-                    </h3>
-
-                    <div class="details">
-                        Certificación relacionada con estudios
-                        de programación de computadoras.
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= COLUMNA DERECHA ================= -->
-
-        <section class="right">
-
-            <!-- HABILIDADES -->
-
-            <div class="section">
-
-                <h2>Habilidades</h2>
-
-                <div class="skill">
-                    <span>Programación</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:70%;"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Desarrollo web</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:70%;"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Bases de datos</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:65%;"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>HTML / CSS</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:70%;"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Resolución de problemas</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:65%;"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Creatividad</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:75%;"></div>
-                    </div>
-                </div>
-
-                <div class="skill">
-                    <span>Aprendizaje</span>
-                    <div class="bar">
-                        <div class="bar-fill" style="width:90%;"></div>
-                    </div>
-                </div>
-
-            </div>
-
-
-            <!-- LOGROS -->
-
-            <div class="section">
-
-                <h2>Logros & Certificados</h2>
-
-                <div class="achievement">
-
-                    <strong>
-                        Certificado de Bachiller
-                    </strong>
-
-                    <br>
-
-                    Certificado de bachiller con formación
-                    relacionada con programación de computadoras.
-
-                </div>
-
-                <div class="achievement">
-
-                    <strong>
-                        Proyectos de páginas web
-                    </strong>
-
-                    <br>
-
-                    Desarrollo de páginas web como parte
-                    de mi formación académica.
-
-                </div>
-
-                <div class="achievement">
-
-                    <strong>
-                        Proyectos de bases de datos
-                    </strong>
-
-                    <br>
-
-                    Creación y manejo de bases de datos
-                    durante mi aprendizaje.
-
-                </div>
-
-            </div>
-
-
-            <!-- IDIOMAS -->
-
-            <div class="section">
-
-                <h2>Idiomas</h2>
-
-                <div class="languages">
-
-                    <div>
-                        Español
-                    </div>
-
-                    <div>
-                        Nativo
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- INTERESES -->
-
-            <div class="section">
-
-                <h2>Intereses</h2>
-
-                <div class="interests">
-
-                    Programación
-                    <span>|</span>
-
-                    Desarrollo web
-                    <span>|</span>
-
-                    Bases de datos
-                    <span>|</span>
-
-                    Desarrollo de software
-                    <span>|</span>
-
-                    Aprender nuevas tecnologías
-
-                </div>
-
-            </div>
-
-
-            <!-- PERFIL -->
-
-            <div class="section">
-
-                <h2>Perfil profesional</h2>
-
-                <p class="details">
-
-                    Estudiante de Ingeniería de Software con interés
-                    en el área de programación y desarrollo de software.
-                    Cuento con experiencia académica realizando páginas
-                    web y trabajando con bases de datos. Me interesa
-                    continuar aprendiendo nuevas tecnologías y mejorar
-                    constantemente mis habilidades.
-
+                <p>
+                    Universidad
                 </p>
 
             </div>
 
-        </section>
+            <div class="item">
 
-    </main>
+                <strong>Bachillerato</strong>
+
+                <p>
+                    Certificado de Programación de Computadoras.
+                </p>
+
+            </div>
+
+        </div>
 
 
-    <footer class="footer">
-        Keyra Mychell Luna Gomez · Estudiante de Ingeniería de Software
-    </footer>
+        <!-- HABILIDADES -->
+
+        <div class="seccion">
+
+            <div class="titulo">
+                Habilidades
+            </div>
+
+            <ul>
+                <li>Facilidad para aprender</li>
+                <li>Responsabilidad</li>
+                <li>Organización</li>
+                <li>Entrega en tiempo y forma</li>
+                <li>Bases de datos</li>
+                <li>Programación</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- CERTIFICACIÓN -->
+
+    <div class="seccion">
+
+        <div class="titulo">
+            Certificaciones
+        </div>
+
+        <div class="item">
+
+            <strong>
+                Certificado de Programación de Computadoras
+            </strong>
+
+            <p>
+                Obtenido durante el bachillerato.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- IDIOMAS -->
+
+    <div class="seccion">
+
+        <div class="titulo">
+            Idiomas
+        </div>
+
+        <p>
+            No especificados
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        Keyra Mychell Luna Gomez · Currículum Vitae
+    </div>
 
 </div>
 
